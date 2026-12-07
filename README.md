@@ -17,12 +17,12 @@ Click **Open in Colab** above. The notebook [`EAT_reproducibility.ipynb`](EAT_re
 
 ### Option 2 — Run locally
 
-Tested with Python 3.12 (CPU works for a quick test; use a GPU for full runs).
+Tested with Python 3.12. Use a GPU for real runs: even 1 epoch on the full Twitter data takes a long time on CPU.
 
 ```bash
 git clone https://github.com/chandar-lab/EAT.git
 cd EAT
-python -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
 # Pre-processed data: main.py extracts ./bias_datasets.zip into ./data at the start of every run
@@ -47,6 +47,8 @@ Results are written to `output/` and logged to wandb (offline unless `--use_wand
 ```bash
 python main.py --dataset Jigsaw --batch_size 64 --num_epochs 10 --classifier_model bert-base-cased
 ```
+
+Jigsaw is large (about 1.4M comments) and needs a high-RAM machine; start with Twitter.
 
 The data pre-processing steps in the notebook also need `gender_bender`. Its spaCy 2 pin does not build on Python 3.12, so install it like this:
 

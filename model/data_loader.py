@@ -74,6 +74,9 @@ def data_loader(
 
     data_test = pd.read_csv("./data/" + dataset + "_test_original_gender.csv", engine="python",
         on_bad_lines="skip",)      
+    # A few Jigsaw comments are empty and are read as NaN, which the tokenizer rejects
+    for df in [data_train, data_train_gender_swap, data_train_gender_blind, data_valid, data_valid_gender_swap, data_valid_gender_blind, data_test]:
+        df[df.columns[0]] = df[df.columns[0]].fillna("")
     # These weights are some scores that are given to the examples to reflect their imporance, based on https://arxiv.org/pdf/2004.14088.pdf
     train_weights = torch.from_numpy(np.load("./data/weights_" + dataset + "_all_seeds_train.npy"))
     valid_weights = torch.from_numpy(np.load("./data/weights_" + dataset + "_all_seeds_valid.npy"))
