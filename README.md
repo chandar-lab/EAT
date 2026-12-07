@@ -7,7 +7,7 @@ by Abdelrahman Zayed, Gonçalo Mordido, Samira Shabanian, and Sarath Chandar.
 
 **TL;DR:** Bias can be mitigated by making the model attend to a wider or narrower context. We study how the entropy of the attention distribution relates to performance and fairness, and propose a method that modulates attention weights after training and before inference — cheaper than pre-processing or in-processing approaches.
 
-<p align="center"><img src="eat_colm24.png" width="700"></p>
+<p align="center"><img src="eat_colm24.png" width="420"></p>
 
 ## Getting started
 
@@ -22,12 +22,35 @@ git clone https://github.com/chandar-lab/EAT.git
 cd EAT
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+
+# Pre-processed data: main.py extracts ./bias_datasets.zip into ./data at the start of every run
+curl -L -O https://github.com/chandar-lab/EAT/releases/download/v1.0-artifacts/bias_datasets.zip
+
+# main.py loads models/tokenizers from ./saved_models (for RoBERTa use roberta-base with RobertaForSequenceClassification / RobertaTokenizer)
+python -c "
+from transformers import BertForSequenceClassification, BertTokenizer
+BertForSequenceClassification.from_pretrained('bert-base-cased').save_pretrained('saved_models/cached_models/bert-base-cased')
+BertTokenizer.from_pretrained('bert-base-cased').save_pretrained('saved_models/cached_tokenizers/bert-base-cased')
+"
 ```
 
-Example run (see [`scripts/sample.sh`](scripts/sample.sh)):
+Fine-tune a model, then apply attention temperature scaling (the paper's method) with β = 0.5:
+
+```bash
+python main.py --dataset Twitter --classifier_model bert-base-cased --seed 1 --num_epochs 15 --intraprocessing_method temperature_scaling --reg_coeff 0.5
+```
+
+Results are written to `output/` and logged to wandb (offline unless `--use_wandb True`). Baseline fine-tuning without attention modulation (see [`scripts/sample.sh`](scripts/sample.sh)):
 
 ```bash
 python main.py --dataset Jigsaw --batch_size 64 --num_epochs 10 --classifier_model bert-base-cased
+```
+
+The data pre-processing steps in the notebook also need `gender_bender`. Its spaCy 2 pin does not build on Python 3.12, so install it like this:
+
+```bash
+pip install spacy gender-guesser EbookLib termcolor titlecase
+pip install --no-deps gender-bender==0.1.3
 ```
 
 ## Data

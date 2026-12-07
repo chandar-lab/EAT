@@ -2,13 +2,17 @@ import pandas as pd
 import os
 import re
 import numpy as np
-from keras.utils import to_categorical
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, roc_auc_score
 from sklearn.model_selection import cross_val_predict
 from sklearn.model_selection import cross_val_predict
 from argparse import ArgumentParser
 
+
+def to_categorical(y):
+    # One-hot encode integer labels (replaces keras.utils.to_categorical).
+    y = np.asarray(y, dtype=int)
+    return np.eye(y.max() + 1)[y]
 
 
 def parse_args():
@@ -60,7 +64,7 @@ def compute_weights(
         the function returns weights and saves them
     """
     data_train = pd.read_csv("./data/" + dataset + "_train_original_gender.csv", engine="python",
-        error_bad_lines=False,)
+        on_bad_lines="skip",)
 
     with open("data/gender_words_" + dataset + ".txt", "r", encoding="utf-8") as fin:
         gender_words = [line.strip() for line in fin.readlines()]

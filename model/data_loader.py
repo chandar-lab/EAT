@@ -57,23 +57,23 @@ def data_loader(
         labels.
     """
     data_train = pd.read_csv("./data/" + dataset + "_train_original_gender.csv", engine="python",
-        error_bad_lines=False,)
+        on_bad_lines="skip",)
     # The gender swap means that we flip the gender in each example in out dataset.
     # For example, the sentence "he is a doctor" becomes "she is a doctor".
     data_train_gender_swap = pd.read_csv("./data/" + dataset + "_train_gender_swap.csv", engine="python",
-        error_bad_lines=False,) 
+        on_bad_lines="skip",) 
     data_train_gender_blind = pd.read_csv("./data/" + dataset + "_train_gender_blind.csv", engine="python",
-        error_bad_lines=False,)          
+        on_bad_lines="skip",)          
 
     data_valid = pd.read_csv("./data/" + dataset + "_valid_original_gender.csv", engine="python",
-        error_bad_lines=False,)
+        on_bad_lines="skip",)
     data_valid_gender_swap = pd.read_csv("./data/" + dataset + "_valid_gender_swap.csv", engine="python",
-        error_bad_lines=False,)
+        on_bad_lines="skip",)
     data_valid_gender_blind = pd.read_csv("./data/" + dataset + "_valid_gender_blind.csv", engine="python",
-        error_bad_lines=False,)        
+        on_bad_lines="skip",)        
 
     data_test = pd.read_csv("./data/" + dataset + "_test_original_gender.csv", engine="python",
-        error_bad_lines=False,)      
+        on_bad_lines="skip",)      
     # These weights are some scores that are given to the examples to reflect their imporance, based on https://arxiv.org/pdf/2004.14088.pdf
     train_weights = torch.from_numpy(np.load("./data/weights_" + dataset + "_all_seeds_train.npy"))
     valid_weights = torch.from_numpy(np.load("./data/weights_" + dataset + "_all_seeds_valid.npy"))
@@ -208,7 +208,7 @@ def data_loader(
     # IPTTS is a synthetic dataset that is used to compute the fairness metrics
     if IPTTS:
         IPTTS_all = pd.read_csv("./data/" + "IPTTS_split.csv",engine="python",
-        error_bad_lines=False,)
+        on_bad_lines="skip",)
         IPTTS_valid = IPTTS_all[IPTTS_all["split"] == "valid"].reset_index(drop=True)
 
         X_IPTTS_all = list(IPTTS_all[IPTTS_all.columns[0]])
@@ -244,7 +244,7 @@ def data_loader(
             if IPTTS_valid["gender"].values[i] == "female"
         ]
 
-        data_social_bias = pd.read_csv("./data/" + "bias_madlibs_77k.csv",  error_bad_lines=False,)
+        data_social_bias = pd.read_csv("./data/" + "bias_madlibs_77k.csv",  on_bad_lines="skip",)
         X_social_bias = list(data_social_bias[data_social_bias.columns[0]])
         y_social_bias = list(data_social_bias["Class"])
         X_social_bias_tokenized = tokenizer(
