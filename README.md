@@ -13,9 +13,11 @@ by Abdelrahman Zayed, Gonçalo Mordido, Samira Shabanian, and Sarath Chandar.
 
 ### Option 1 — Google Colab (recommended)
 
-Click **Open in Colab** above. The notebook [`EAT_reproducibility.ipynb`](EAT_reproducibility.ipynb) covers setup, data preprocessing, and every experiment in the paper. Enable a GPU runtime first.
+Click **Open in Colab** above. The notebook [`EAT_reproducibility.ipynb`](EAT_reproducibility.ipynb) covers setup, data preprocessing, and the paper's experiments. Enable a GPU runtime first.
 
 ### Option 2 — Run locally
+
+Tested with Python 3.12 (CPU works for a quick test; use a GPU for full runs).
 
 ```bash
 git clone https://github.com/chandar-lab/EAT.git
