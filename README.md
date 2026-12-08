@@ -79,4 +79,4 @@ The notebook downloads `bias_datasets.zip` automatically. All files are in the [
 
 ## Contact
 
-Questions or issues? Please [open an issue](https://github.com/chandar-lab/EAT/issues) or email Abdelrahman Zayed (abdel.zayed.1@gmail.com).
+Questions or issues? Please [open an issue](https://github.com/chandar-lab/EAT/issues) or email [Abdelrahman Zayed](https://abdelrahmanzayed.github.io) (abdel.zayed.1@gmail.com).
